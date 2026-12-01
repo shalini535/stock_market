@@ -1,0 +1,93 @@
+/* Reset and body */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+}
+
+/* Container */
+.container {
+    max-width: 600px;
+    margin: 80px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    color: #0b3d91;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+}
+
+/* Input */
+input[type="text"] {
+    padding: 12px 15px;
+    width: 70%;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #0b3d91;
+    box-shadow: 0 0 8px rgba(11, 61, 145, 0.2);
+}
+
+/* Button */
+button {
+    padding: 12px 25px;
+    margin-left: 10px;
+    background: #0b3d91;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0650b8;
+}
+
+/* Prediction Result */
+#price, #signal {
+    margin-top: 25px;
+    font-size: 1.5em;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Price style */
+#price {
+    background: #e6f7ff;
+    color: #0b3d91;
+}
+
+/* Signal style */
+#signal {
+    background: #fff3e6;
+    color: #ff6600;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    input[type="text"] {
+        width: 60%;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 30%;
+    }
+}

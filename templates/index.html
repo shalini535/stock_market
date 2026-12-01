@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Stock Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 AI Stock Market Prediction</h1>
+
+    <input type="text" id="stock" placeholder="Enter Stock (AAPL / TSLA / INFY)">
+    <button onclick="predict()">Predict</button>
+
+    <h2 id="price"></h2>
+    <h2 id="signal"></h2>
+</div>
+
+<script>
+function predict() {
+    const stock = document.getElementById("stock").value;
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({stock: stock})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("price").innerHTML =
+            "Next Day Price: " + data.next_day_price.toFixed(2);
+
+        document.getElementById("signal").innerHTML =
+            "Signal: " + data.signal;
+    })
+    .catch(err => {
+        alert("Error: " + err);
+    });
+}
+</script>
+
+</body>
+</html>
